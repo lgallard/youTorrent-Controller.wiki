@@ -57,7 +57,7 @@ You can download Portecle from here, the follow these steps:
 ![Imported certificate](https://c2.staticflickr.com/2/1537/25843963425_587aba4cd4_o.png)
 ![Save Keystore](https://c2.staticflickr.com/2/1669/25817919406_816bbb7ddb_o.png)
 ![Set Keystore Password](https://c2.staticflickr.com/2/1644/25843963465_560e97e273_o.png)
-![Save Keystore As](https://c2.staticflickr.com/2/1691/25843963515_aeb861428e_o.png)
+![Save Keystore As](https://c2.staticflickr.com/2/1519/25711617413_9c938eb2ca_o.png)
 </details>
 
 ###Creating the BKS keystore using keytool
@@ -69,10 +69,10 @@ wget https://www.bouncycastle.org/download/bcprov-jdk15on-154.jar
 ```
 
 ```
-keytool -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath ./bcprov-jdk15on-154.jar -importcert -v -trustcacerts -file qbserver.crt -alias your.domain.com -keystore qbc.bks -storetype BKS -storepass 'testtest'
+keytool -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath ./bcprov-jdk15on-154.jar -importcert -v -trustcacerts -file utorrent.crt -alias your.domain.com -keystore utorrent.bks -storetype BKS -storepass 'testtest'
 ```
 
-###Using the BKS keystore in qBittorrent Controller
+###Using the BKS keystore in youTorrent Controller
 
 1. In Settings configure your hostname
 2. And then go to Advanced settings
@@ -80,24 +80,23 @@ keytool -provider org.bouncycastle.jce.provider.BouncyCastleProvider -providerpa
 4. Then touch on Self-signed certificate keystore
 <BR/>
 <BR/>
-   ![Settings](https://c2.staticflickr.com/2/1506/25823724346_bd6c429cd3.jpg)
-   ![Enable https](https://c2.staticflickr.com/2/1570/25728830852_250595e173.jpg)
+   ![Settings](https://c2.staticflickr.com/2/1688/25711935033_caacc0207d.jpg)
+   ![Enable https](https://c2.staticflickr.com/2/1669/26248453871_94d6ef0820.jpg)
 <BR/>
 <BR/>
 5. Browse to the directory paths where the keystore was saved
 6. Choose the keystore file
 <BR/>
 <BR/>
-   ![Download directory](https://c2.staticflickr.com/2/1598/25549072170_46196d9ec0.jpg)
-   ![Keystore](https://c2.staticflickr.com/2/1539/25728832172_6c0b2f8649.jpg)
+   ![Download directory](https://c2.staticflickr.com/2/1566/26314764155_80924d70cf.jpg)
+   ![Keystore](https://c2.staticflickr.com/2/1657/26314694575_1d6979ffdb.jpg)
 <BR/>
 <BR/>
 7. Check you chose the correct keystore file
 8. Set your keystore password (or leave it b kank if apply)
 <BR/>
 <BR/>
-   ![Checking](https://c2.staticflickr.com/2/1592/25823727286_51a2243781.jpg)
-   ![Keystore password](https://c2.staticflickr.com/2/1661/25850123935_8dc04f186d.jpg)
+   ![Checking and keystore password](https://c2.staticflickr.com/2/1564/26288750046_84978c5f25.jpg)
 <BR/>
 
 ### References ###
