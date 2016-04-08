@@ -48,9 +48,9 @@ You can download Portecle from here, the follow these steps:
   <summary> ======= **Click here to see the remaining screenshots** =======</summary>
 ![BKS](https://c2.staticflickr.com/2/1516/25723034052_528a59cd19_z.jpg)
 ![Import Trusted Certificate](https://c2.staticflickr.com/2/1505/25543273530_fc3cbde9c7_o.png)
-![qbserver.crt](https://c2.staticflickr.com/2/1462/25843963225_7c33e8f961_o.png)
+![uTorrent.crt](https://c2.staticflickr.com/2/1562/26314218545_d0160a6513_o.png)
 ![Could not establish...](https://c2.staticflickr.com/2/1500/25213454164_b030a52456_o.png)
-![Certificate deteails](https://c2.staticflickr.com/2/1563/25723034162_47c50083c8_o.png)
+![Certificate deteails](https://c2.staticflickr.com/2/1602/26221926422_53c41055ca_o.png)
 ![Accept the certificate?](https://c2.staticflickr.com/2/1539/25817919246_2eb475ccbf_o.png)
 ![Alias](https://c2.staticflickr.com/2/1673/25217386103_675d0ee11b_o.png)
 ![Import sucessful](https://c2.staticflickr.com/2/1712/25843963385_c8bd635e7f_o.png)
