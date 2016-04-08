@@ -1,19 +1,42 @@
-Due to Google is now more strict in the handling of SSL certificates in Android, they forced developers stop using insecure implementations for self-signed certificates. To accomplish this now you must generate a BouncyCastle Keystore (BKS) to use self-signed certificates with qBittorrent Controller.
+Due to Google is now more strict in the handling of SSL certificates in Android, they forced developers stop using insecure implementations for self-signed certificates. To accomplish this now you must use a BouncyCastle Keystore (BKS) to use self-signed certificates with youTorrent Controller.
 
-This document explains how to generate the self-signed certificate, how to create a BKS file with that certificate, and how to use it in qBittorrent Controller.
 
-###Self-signed certificate generation
+You can use this keystore
 
-1.  Generate a Private Key
+
+
+
+This document explains how get the self-signed certificate from your uTorrent server, how to create a BKS file with that certificate, and how to use it in youTorrent Controller.
+
+###Getting the self-signed certificate 
+
+
+1.  Get the your the certificate from your uTorrent server:
 
    ```
-   openssl genrsa -des3 -out qbserver.key 1024
+   openssl s_client -showcerts -connect 192.168.1.101:8080 </dev/null > utorrent.crt
    ```
+   In this example uTorrent IP address is 192.168.1.101 and is listening on port 8080. 
 
-2. Generate a CSR (Certificate Signing Request)
+2. Edit the  utorrent.crt, and leave only the certificate information:
 
    ```
-   openssl req -new -key qbserver.key -out qbserver.csr
+-----BEGIN CERTIFICATE-----
+MIICTjCCAbegAwIBAgIBADANBgkqhkiG9w0BAQUFADBtMQswCQYDVQQGEwJVUzEL
+MAkGA1UECAwCQ0ExFjAUBgNVBAcMDVNhbiBGcmFuY2lzY28xEzARBgNVBAoMCkJp
+dFRvcnJlbnQxETAPBgNVBAsMCHVUb3JyZW50MREwDwYDVQQDDAh1VG9ycmVudDAe
+Fw0xNjA0MDMxOTM5MDBaFw0xNzA0MDgxOTM5MDBaMG0xCzAJBgNVBAYTAlVTMQsw
+CQYDVQQIDAJDQTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzETMBEGA1UECgwKQml0
+VG9ycmVudDERMA8GA1UECwwIdVRvcnJlbnQxETAPBgNVBAMMCHVUb3JyZW50MIGf
+MA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDZCjmFZb/lS/Va4KGXPaaMZvRi5vo5
+2z8d0T3V1sm7hr/2eZibWvRoKei2cgV86UYbLm+Wj5MMVaMXBuorRooIcf9HnwqD
+lrJwmfZ67KwBodFSZd5fRtAFjHy2HtkhQe3nEDHYLAEiytUY0YEQ+4rG4uYrOOEa
+WWqlDmzynlWoVQIDAQABMA0GCSqGSIb3DQEBBQUAA4GBAGmwuL5Toz8k8okM5i6T
+wMm/tiuF1d18RaFBX5TpxYFw9IVXnY/OfBdgdMrBjA9+JAQc4RsGyPQk3rIyxIos
+pbys7HiLgrq96f8qx2qNggSs9edGcnPOdaCgw//eMxL0LwTeJcutCgcGsqU5uaG8
+E4qIfUbXSwWTfuEuCOrveO3p
+-----END CERTIFICATE-----
+
    ```
 
    ```
