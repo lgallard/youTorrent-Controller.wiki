@@ -1,14 +1,11 @@
 Due to Google is now more strict in the handling of SSL certificates in Android, they forced developers stop using insecure implementations for self-signed certificates. To accomplish this now you must use a BouncyCastle Keystore (BKS) to use self-signed certificates with youTorrent Controller.
 
 
-You can use this keystore
+You can use [this keystore](https://github.com/lgallard/youTorrent-Controller/blob/master/utorrent.bks), which was created from a uTorrent server (blank password), and use it in youTorrent Controller.
 
+Alternatively you can generate your own BouncyCastle keystore following the steps explained next.
 
-
-
-This document explains how get the self-signed certificate from your uTorrent server, how to create a BKS file with that certificate, and how to use it in youTorrent Controller.
-
-###Getting the self-signed certificate 
+###Getting the certificate 
 
 
 1.  Get the your the certificate from your uTorrent server:
@@ -18,7 +15,7 @@ This document explains how get the self-signed certificate from your uTorrent se
    ```
    In this example uTorrent IP address is 192.168.1.101 and is listening on port 8080. 
 
-2. Edit the  utorrent.crt, and leave only the certificate information:
+2. Edit the utorrent.crt file, and leave only the certificate information:
 
    ```
 -----BEGIN CERTIFICATE-----
@@ -38,34 +35,6 @@ E4qIfUbXSwWTfuEuCOrveO3p
 -----END CERTIFICATE-----
 
    ```
-
-   ```
-   Country Name (2 letter code) [GB]:US
-   State or Province Name (full name) [Berkshire]: FL
-   Locality Name (eg, city) [Newbury]:Miami
-   Organization Name (eg, company) [My Company Ltd]: None Ltd
-   Organizational Unit Name (eg, section) []: Information Technology
-   Common Name (eg, your name or your server's hostname) []: your.domain.com
-   Email Address []: youremail@domain.com
-   Please enter the following 'extra' attributes
-    to be sent with your certificate request
-   A challenge password []:
-   An optional company name []:
-   ```
-
-3. Remove Passphrase from Key
-
-   ```
-   cp qbserver.key qbserver.key.org
-   openssl rsa -in qbserver.key.org -out qbserver.key
-   ```
-
-4. Generating a Self-Signed Certificate
-
-   ```
-   openssl x509 -req -days 730 -in qbserver.csr -signkey qbserver.key -out qbserver.crt
-   ```
-
 
 ###Creating the BKS keystore using Portecle
 
